@@ -71,3 +71,9 @@ def test_apply_sustain_caps_the_verdict_and_sorts_best_first():
                          row("D", "GOOD", None, 0.5), row("E", "MARGINAL", 1.0, 0.5)])
     assert [(r["ticker"], r["verdict"]) for r in out] == [("B", "GOOD"), ("D", "OK"), ("A", "OK"), ("E", "MARGINAL"), ("C", "MARGINAL")]
     assert [r["exp_apr"] for r in out] == [pytest.approx(0.4), None, pytest.approx(0.395), pytest.approx(0.5), pytest.approx(0.245)]
+
+
+def test_taker_fees_include_bulk_at_its_crypto_rate_and_the_bulk_venue_is_scanned():
+    from src import funding_arbs
+    assert funding_arbs.taker_bps()["BULK"] == 3.5                    # tier 1 crypto taker from trading-tools' venues.toml
+    assert "bulk" in funding_arbs.fs.ALL_FUNDING_VENUES.split(",")
