@@ -15,7 +15,7 @@ if not funding_arbs.AVAILABLE:
     st.caption("Funding carry data is unavailable, trading-tools is not installed")
     st.stop()
 
-VENUE_NAMES = {"PHX": "Phoenix", "VAR": "Variational", "RISE": "RISEx", "HL": "Hyperliquid", "EXT": "Extended", "PAC": "Pacifica", "NADO": "Nado", "QFEX": "QFEX", "ONDO": "Ondo Perps", "ARCUS": "Arcus"}
+VENUE_NAMES = {"PHX": "Phoenix", "VAR": "Variational", "RISE": "RISEx", "HL": "Hyperliquid", "EXT": "Extended", "PAC": "Pacifica", "NADO": "Nado", "QFEX": "QFEX", "ONDO": "Ondo Perps", "ARCUS": "Arcus", "BULK": "Bulk"}
 RISK_RANK = {"Low": 0, "Med": 1, "High": 2}
 SORTS = {
     "Verdict": None,  # the snapshot's own order: GOOD, OK, MARGINAL, then break-even
