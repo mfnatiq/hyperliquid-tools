@@ -27,7 +27,7 @@ Tests run with `pytest tests` and need `numpy` and `pytest`. They do not touch t
 ### Arb Opportunities (funding screener)
 
 `pages/arb_opportunities.py` ranks cross-venue funding carry, using the `trading-tools` scanner (`src/funding_arbs.py`).
-Venues: Phoenix, Variational, RISEx, Hyperliquid, Extended, Pacifica, Nado, QFEX, Ondo Perps and Arcus.
+Venues: Phoenix, Variational, RISEx, Hyperliquid, Extended, Pacifica, Nado, QFEX, Ondo Perps, Arcus and Bulk. Bulk has no public funding history, so its 24h and 7d columns show the current rate, and the page's own recording builds the history.
 
 - **Table.** One compact line per pair: the pair and its short and long venues, verdict, net APR, expected APR (net APR times sustain), break-even, sustainability, spread risk,
   open interest and 24h volume. Verdict, risk and sustain are colour coded. Sustain caps the verdict: under 80% is at most OK, under 50% is MARGINAL, and no figure means at most OK. Sustain is green from 80% and amber from 50%. The Details panel opens with a "Why <verdict>" list. Each factor has a coloured dot: break-even, each warning and sustain, green when it allows GOOD, orange when it caps at OK, red when it makes the pair MARGINAL. The panel also shows how often the carry changed sign in the last 7 recorded days. On a phone the table shows pair, verdict, Details and net APR. Column tooltips break into short paragraphs, and the Verdict tooltip lists GOOD, OK, MARGINAL and the warnings on separate lines.

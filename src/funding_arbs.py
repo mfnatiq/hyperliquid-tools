@@ -69,11 +69,11 @@ def usd_or_none(x):
 
 def taker_bps() -> dict[str, float]:
     """taker fee per venue key from venues.toml with the active tier applied (Phoenix is per market, so it is left out).
-    QFEX shows its single-stock rate, indices and commodities pay less."""
+    QFEX shows its single-stock rate, indices and commodities pay less. Bulk shows its crypto rate, TradFi markets pay less."""
     a = fs.make_parser().parse_args([])
     opts = {"RISE": "rise_taker_bps", "VAR": "var_fee_bps", "HL": "hl_taker_bps", "EXT": "ext_taker_bps",
             "PAC": "pac_taker_bps", "NADO": "nado_taker_bps", "QFEX": "qfex_taker_bps", "ONDO": "ondo_taker_bps",
-            "ARCUS": "arcus_taker_bps"}
+            "ARCUS": "arcus_taker_bps", "BULK": "bulk_taker_bps"}
     return {k: getattr(a, opt) for k, opt in opts.items()}
 
 
