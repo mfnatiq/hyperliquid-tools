@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: install dependencies
+        # trading-tools is a private repo, so the tests that need it are skipped here. run them locally
+        run: pip install -r requirements.txt pytest
+
+      - name: run pytest
+        run: python -m pytest -q -rs

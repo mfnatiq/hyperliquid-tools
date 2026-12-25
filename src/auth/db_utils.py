@@ -467,7 +467,7 @@ def _verify_valid_payment(
 
             # convert txn value of hype from wei to ether (same number of decimals as HYPE)
             tx_value_wei = txn['value']
-            tx_value_hype = w3.from_wei(tx_value_wei, 'ether')
+            tx_value_hype = Web3.from_wei(tx_value_wei, 'ether')
 
             recipient_address = tx_receipt['to']
 

@@ -74,6 +74,7 @@ def test_apply_sustain_caps_the_verdict_and_sorts_best_first():
 
 
 def test_taker_fees_include_bulk_at_its_crypto_rate_and_the_bulk_venue_is_scanned():
+    pytest.importorskip("funding_scan")
     from src import funding_arbs
     assert funding_arbs.taker_bps()["BULK"] == 3.5                    # tier 1 crypto taker from trading-tools' venues.toml
     assert "bulk" in funding_arbs.fs.ALL_FUNDING_VENUES.split(",")

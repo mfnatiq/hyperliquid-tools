@@ -22,7 +22,12 @@ Tested with python 3.13
   feeds (Hyperliquid, Extended, RISEx, Phoenix). The Arb Opportunities page uses it today. Planned next: a background store
   with REST fallback per market, and the live liquidity page. Variational and TxFlow would be REST only.
 
-Tests run with `pytest tests` and need `numpy` and `pytest`. They do not touch the network.
+### Tests
+
+Run `python -m pytest -q` (needs `pytest` and trading-tools). The tests do not touch the network. GitHub Actions runs them
+(`.github/workflows/tests.yml`) and mypy (`typecheck.yml`) on every pull request and on `main`. trading-tools is a
+private repo, so CI runs without it and skips the tests that need it, including most Arb Opportunities page tests. Run the
+full suite locally before you merge a change to that page.
 
 ### Arb Opportunities (funding screener)
 
@@ -47,6 +52,11 @@ Venues: Phoenix, Variational, RISEx, Hyperliquid, Extended, Pacifica, Nado, QFEX
   database error turns recording off and the page still works.
 - **Fees.** Taker fees come from trading-tools' `bot/venues.toml`. Change the pinned trading-tools commit in
   `requirements-trading-tools.txt` to pick up new venues or fees.
+
+### HIP-4 Markets
+
+`pages/hip4_dashboard.py` lists active and recently settled HIP-4 prediction markets from Hydromancer (needs
+`HYDROMANCER_API_KEY`). A market that comes back without stats shows zero prices, volume and traders.
 
 ### Referrals and donations
 
