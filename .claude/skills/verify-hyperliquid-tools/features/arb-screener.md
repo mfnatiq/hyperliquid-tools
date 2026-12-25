@@ -8,7 +8,7 @@
 Open the site and pick "💱 Arb Opportunities" in the sidebar (route `/arb_opportunities`). The "loading venues" caption polls every 3 s until rows appear.
 
 ## Driving it with Playwright
-`drive_arb.py` does the desktop path. For the phone layout, open a second page with `viewport={"width": 390, "height": 800}` and assert that `.st-key-arb_rows [data-testid="stColumn"]:nth-child(2)` is hidden. Rows are `Details ›` buttons, with keys like `d|ZRO|PHX|VAR`.
+`drive_arb.py` does the desktop path. Rows are `Details ›` buttons, with keys like `d|ZRO|PHX|VAR`.
 
 ## Gotchas
 - The first build is slow, so wait up to 4 minutes. Rows are live: assert their shape (labels, verdict ordering), never specific tickers or numbers.

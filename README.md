@@ -22,7 +22,12 @@ Tested with python 3.13
   feeds (Hyperliquid, Extended, RISEx, Phoenix). The Arb Opportunities page uses it today. Planned next: a background store
   with REST fallback per market, and the live liquidity page. Variational and TxFlow would be REST only.
 
-Tests run with `pytest tests` and need `numpy` and `pytest`. They do not touch the network.
+### Tests
+
+Run `python -m pytest -q` (needs `pytest` and trading-tools). The tests do not touch the network. GitHub Actions runs them
+(`.github/workflows/tests.yml`) and mypy (`typecheck.yml`) on every pull request and on `main`. The test job installs the
+pinned trading-tools, so it needs a repository Actions secret named `GH_TOKEN`: a fine-grained token with read-only
+"Contents" access to `mfnatiq/trading-tools` only.
 
 ### Arb Opportunities (funding screener)
 
