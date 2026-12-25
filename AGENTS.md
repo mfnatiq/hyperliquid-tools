@@ -24,7 +24,8 @@ It never places orders. Claude Code reads this file through CLAUDE.md. Cursor an
 
 ## Before you open a pull request
 
-Run `python -m pytest -q` and `mypy . --ignore-missing-imports --exclude venv`. CI runs both.
+Run `python -m pytest -q` and `mypy . --ignore-missing-imports --exclude venv`. CI runs both, but without trading-tools
+it skips most Arb page tests, so run the full suite yourself.
 For a change people can see, also run the `verify-hyperliquid-tools` skill and look at its screenshots.
-Install trading-tools first (`pip install -e ../trading-tools`), or the page tests fail. Review with `/pstack:poteto-mode`.
+Install trading-tools first (`pip install -e ../trading-tools`), or the Arb page tests are skipped. Review with `/pstack:poteto-mode`.
 Railway needs the `GH_TOKEN` service variable to install trading-tools. Check README.md for the other variables.

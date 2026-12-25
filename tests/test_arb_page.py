@@ -6,7 +6,9 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from src import arb_runtime, funding_history
+from src import arb_runtime, funding_arbs, funding_history
+
+needs_trading_tools = pytest.mark.skipif(not funding_arbs.AVAILABLE, reason="CI has no access to the private trading-tools repo")
 
 ROW = dict(
     ticker="ZRO", short="PHX", long="VAR", verdict="GOOD", carry_apr=0.631, net_apr=0.5, sustain=1.0, risk="Low",
@@ -42,6 +44,7 @@ def run_page():
     return AppTest.from_file("pages/arb_opportunities.py", default_timeout=30).run()
 
 
+@needs_trading_tools
 def test_the_page_shows_a_quiet_loading_status_at_once_while_the_first_build_runs(monkeypatch):
     gate = threading.Event()
     monkeypatch.setattr(arb_runtime, "build_snapshot", lambda m, c: (gate.wait(5), FakeSnapshot())[1])
@@ -66,6 +69,7 @@ def wait_for_rows(**state):
     return at
 
 
+@needs_trading_tools
 def test_each_pair_is_one_line_with_a_details_button_after_the_verdict(monkeypatch):
     monkeypatch.setattr(arb_runtime, "build_snapshot", lambda m, c: FakeSnapshot())
     run_page()  # starts the background build
@@ -86,6 +90,7 @@ def test_each_pair_is_one_line_with_a_details_button_after_the_verdict(monkeypat
     assert "\\$56k / \\$1.6M" in text
 
 
+@needs_trading_tools
 def test_a_failed_first_build_shows_the_error(monkeypatch):
     def boom(m, c):
         raise RuntimeError("only 1 venue(s) responded")
@@ -100,6 +105,7 @@ def test_a_failed_first_build_shows_the_error(monkeypatch):
     assert any(c.value == "only 1 venue(s) responded" for c in at.caption)
 
 
+@needs_trading_tools
 def test_the_detail_panel_shows_averages_and_the_fee_breakdown():
     def app():
         from src import arb_view
@@ -172,6 +178,7 @@ def test_the_notes_under_the_cost_table_are_one_line_each():
     ])
 
 
+@needs_trading_tools
 def test_the_detail_panel_says_so_when_no_history_exists_yet():
     def app():
         from src import arb_view
@@ -185,6 +192,7 @@ def test_the_detail_panel_says_so_when_no_history_exists_yet():
     assert any("No history yet" in c.value for c in at.caption)
 
 
+@needs_trading_tools
 def test_the_losing_pair_shows_when_the_toggle_is_off(monkeypatch):
     monkeypatch.setattr(arb_runtime, "build_snapshot", lambda m, c: FakeSnapshot())
     run_page()
@@ -194,6 +202,7 @@ def test_the_losing_pair_shows_when_the_toggle_is_off(monkeypatch):
     assert any("Losing pairs shown" in m.value for m in at.markdown)
 
 
+@needs_trading_tools
 def test_a_picked_pair_opens_its_details(monkeypatch):
     monkeypatch.setattr(arb_runtime, "build_snapshot", lambda m, c: FakeSnapshot())
     run_page()
@@ -225,6 +234,7 @@ def test_verdict_tooltip_puts_each_grade_and_each_warning_on_its_own_line():
     assert tip.endswith("- adverse basis\n- unstable carry\n- a leg thinner than the position within 10 bps\n- a stale Variational quote")
 
 
+@needs_trading_tools
 def test_the_verdict_factors_for_an_ok_pair_name_what_blocks_good_in_colour():
     from src.arb_view import verdict_markdown
     r = dict(be_all_d=19 / 24, note="EXT RFQ: indicative book; sustain 58%", sustain=0.58)
@@ -235,6 +245,7 @@ def test_the_verdict_factors_for_an_ok_pair_name_what_blocks_good_in_colour():
     ])
 
 
+@needs_trading_tools
 def test_the_verdict_factors_for_a_marginal_pair_are_red():
     from src.arb_view import verdict_factors
     r = dict(be_all_d=9.0, note="basis against 12bp; stale VAR quote", sustain=0.3)

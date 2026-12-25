@@ -25,9 +25,9 @@ Tested with python 3.13
 ### Tests
 
 Run `python -m pytest -q` (needs `pytest` and trading-tools). The tests do not touch the network. GitHub Actions runs them
-(`.github/workflows/tests.yml`) and mypy (`typecheck.yml`) on every pull request and on `main`. The test job installs the
-pinned trading-tools, so it needs a repository Actions secret named `GH_TOKEN`: a fine-grained token with read-only
-"Contents" access to `mfnatiq/trading-tools` only.
+(`.github/workflows/tests.yml`) and mypy (`typecheck.yml`) on every pull request and on `main`. trading-tools is a
+private repo, so CI runs without it and skips the tests that need it, including most Arb Opportunities page tests. Run the
+full suite locally before you merge a change to that page.
 
 ### Arb Opportunities (funding screener)
 
