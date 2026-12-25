@@ -82,8 +82,8 @@ def _fetch_settled_markets() -> list[dict]:
 def _build_active_df(outcomes: list[dict]) -> pd.DataFrame:
     rows = []
     for o in outcomes:
-        yes = o.get("yesStats", {})
-        no = o.get("noStats", {})
+        yes = o.get("yesStats") or {}
+        no = o.get("noStats") or {}
         rows.append({
             "Market": o.get("name", ""),
             "Underlying": o.get("underlying") or "—",
@@ -103,8 +103,8 @@ def _build_active_df(outcomes: list[dict]) -> pd.DataFrame:
 def _build_settled_df(outcomes: list[dict]) -> pd.DataFrame:
     rows = []
     for o in outcomes:
-        yes = o.get("yesStats", {})
-        no = o.get("noStats", {})
+        yes = o.get("yesStats") or {}
+        no = o.get("noStats") or {}
         won = "YES" if o.get("settleFraction") == "1" else "NO"
         rows.append({
             "Market": o.get("name", ""),

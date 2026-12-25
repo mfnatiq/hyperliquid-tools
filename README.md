@@ -53,6 +53,11 @@ Venues: Phoenix, Variational, RISEx, Hyperliquid, Extended, Pacifica, Nado, QFEX
 - **Fees.** Taker fees come from trading-tools' `bot/venues.toml`. Change the pinned trading-tools commit in
   `requirements-trading-tools.txt` to pick up new venues or fees.
 
+### HIP-4 Markets
+
+`pages/hip4_dashboard.py` lists active and recently settled HIP-4 prediction markets from Hydromancer (needs
+`HYDROMANCER_API_KEY`). A market that comes back without stats shows zero prices, volume and traders.
+
 ### Referrals and donations
 
 Every page shows a sticky header and a fixed footer. `home.py` renders both from `src/utils/render_utils.py`.
